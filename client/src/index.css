@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 44% 18%;
+  --muted: 210 40% 98%;
+  --muted-foreground: 215 20% 55%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 44% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 44% 18%;
+  --border: 214 20% 94%;
+  --input: 214 20% 96%;
+  --primary: 45 76% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 30% 97%;
+  --secondary-foreground: 222 44% 18%;
+  --accent: 210 30% 97%;
+  --accent-foreground: 222 44% 18%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: 45 76% 53%;
+  --radius: 0.75rem;
+  
+  /* Custom colors for BALDUS theme */
+  --gold: 45 76% 53%;
+  --gold-light: 48 70% 88%;
+  --navy: 222 44% 18%;
+  --slate: 215 20% 55%;
+}
+
+.dark {
+  --background: 222 84% 5%;
+  --foreground: 210 40% 98%;
+  --muted: 222 84% 5%;
+  --muted-foreground: 215 20% 65%;
+  --popover: 222 84% 5%;
+  --popover-foreground: 210 40% 98%;
+  --card: 222 84% 5%;
+  --card-foreground: 210 40% 98%;
+  --border: 217 32% 17%;
+  --input: 217 32% 17%;
+  --primary: 45 76% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 32% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 217 32% 17%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 210 40% 98%;
+  --ring: 212 72% 59%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground leading-relaxed;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Modern smooth scrolling */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  
+  /* Improve touch targets for mobile */
+  button, a, input, select, textarea {
+    min-height: 44px;
+  }
+  
+  /* Prevent text selection on touch devices for better UX */
+  button {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* Improve focus visibility for accessibility */
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+/* Remove webkit input styling on iOS */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Better mobile tap highlights */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
